@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Tokyo</title>
+
+<!-- favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+</body>
+</html>
+
+<style>
+:root{
+  --bg:#0b0b0d;
+  --text:#f5f5f7;
+  --sub:#a1a1a6;
+  --glass:rgba(255,255,255,.08);
+  --accent:#5ac8fa;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:env(safe-area-inset-top) 16px 120px;
+  background:radial-gradient(1200px 600px at 50% -200px,#1c1c1f,#0b0b0d);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  overflow-x:hidden;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  height:110vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+
+  /* intro-style 進場動畫（無退場） */
+  opacity:0;
+  animation:heroIntro 1.4s ease forwards;
+}
+.hero h1{font-size:40px;margin:0}
+.hero p{color:var(--sub);margin-top:12px}
+
+@keyframes heroIntro{
+  from{
+    opacity:0;
+    transform:scale(1.06);
+    filter:blur(6px);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+    filter:blur(0);
+  }
+}
+
+/* SWIPE TEXT ONLY */
+.swipe-text{
+  position:absolute;
+  bottom:120px;
+  font-size:12px;
+  letter-spacing:.3em;
+  color:rgba(255,255,255,.6);
+  cursor:pointer;
+  user-select:none;
+  animation:swipeUp 2.6s ease-in-out infinite;
+}
+
+@keyframes swipeUp{
+  0%{transform:translateY(8px);opacity:.4}
+  50%{transform:translateY(-6px);opacity:1}
+  100%{transform:translateY(8px);opacity:.4}
+}
+
+/* CARDS */
+.timeline{max-width:860px;margin:0 auto}
+.trip-card{
+  position:relative;
+  margin-bottom:28px;
+  padding:20px;
+  border-radius:28px;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));
+  backdrop-filter:blur(18px);
+  box-shadow:0 40px 90px rgba(0,0,0,.6);
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform .12s ease;
+}
+.trip-card:active{transform:scale(.985)}
+.trip-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:var(--bgimg);
+  background-size:cover;
+  background-position:center;
+  opacity:.38;
+  transform:translateY(var(--offset));
+}
+.trip-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.2));
+}
+.card-content{position:relative;z-index:1}
+h2{margin:0 0 6px;font-size:20px}
+.tags{margin-top:8px;display:flex;gap:8px}
+.tag{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12)}
+
+/* 🔽 平滑展開 */
+.expand{
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  margin-top:0;
+  background:var(--glass);
+  border-radius:18px;
+  padding:0 16px;
+  transition:
+    max-height .45s cubic-bezier(.4,0,.2,1),
+    opacity .35s ease,
+    margin-top .35s ease;
+}
+.trip-card.open .expand{
+  max-height:800px;
+  opacity:1;
+  margin-top:18px;
+  padding:16px;
+}
+
+.expand h3{font-size:12px;letter-spacing:.18em;color:var(--sub);margin:0 0 10px}
+.timeline-block{display:grid;gap:12px}
+.time-row{display:flex;gap:12px;font-size:13px;color:var(--sub)}
+.time-row span{min-width:70px;font-weight:600;color:var(--text)}
+.map-link{color:var(--accent);text-decoration:none}
+.map-link::before{content:"📍 ";}
+
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <h1>東京</h1>
+  <p>2026.01.05 – 01.12</p>
+  <div class="swipe-text" onclick="scrollToTimeline()">向上滑動</div>
+</section>
+
+<section class="timeline" id="timeline">
+
+<!-- 1/5 -->
+<div class="trip-card" onclick="toggle(this)">
+<div class="card-content">
+<h2>1/5（一）台北 → 東京</h2>
+<div class="tags"><span class="tag">Flight</span></div>
+<div class="expand">
+<h3>Plan</h3>
+<div class="timeline-block">
+<div class="time-row"><span>航班</span><div>JX802｜10:10 – 14:20｜TPE → NRT</div></div>
+<div class="time-row"><span>上午</span><div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=桃園國際機場" target="_blank">桃園 → 成田</a></div></div>
+<div class="time-row"><span>入住</span><div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=1955 Tokyo Bay" target="_blank">1955 Tokyo Bay</a></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 1/6 -->
+<div class="trip-card" onclick="toggle(this)">
+<div class="card-content">
+<h2>1/6（二）東京迪士尼海洋</h2>
+<div class="tags"><span class="tag">Disney</span></div>
+<div class="expand">
+<h3>Plan</h3>
+<div class="timeline-block">
+<div class="time-row"><span>全天</span><div><a class="map-link" href="https://reurl.cc/YkYZ0X" target="_blank">東京迪士尼海洋</a></div></div>
+<div class="time-row"><span>入住</span><div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=1955 Tokyo Bay" target="_blank">1955 Tokyo Bay</a></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 1/7 -->
+<div class="trip-card" onclick="toggle(this)">
+<div class="card-content">
+<h2>1/7（三）新宿</h2>
+<div class="tags"><span class="tag">Food</span></div>
+<div class="expand">
+<h3>Plan</h3>
+<div class="timeline-block">
+<div class="time-row"><span>正餐</span><div><a class="map-link" href="https://reurl.cc/pKaQZl" target="_blank">牛舌的檸檬</a></div></div>
+<div class="time-row"><span>甜點</span><div><a class="map-link" href="https://reurl.cc/pKaQLl" target="_blank">HARBS</a></div></div>
+<div class="time-row"><span>正餐</span><div><a class="map-link" href="https://reurl.cc/gnRLDz" target="_blank">かに道樂</a></div></div>
+<div class="time-row"><span>入住</span><div><a class="map-link" href="https://reurl.cc/R9YazZ" target="_blank">由緣新宿</a></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 1/8 -->
+<div class="trip-card" onclick="toggle(this)">
+<div class="card-content">
+<h2>1/8（四）澀谷／原宿／中目黑</h2>
+<div class="tags"><span class="tag">Food</span><span class="tag">Shopping</span></div>
+<div class="expand">
+<h3>Plan</h3>
+<div class="timeline-block">
+<div class="time-row"><span>正餐</span><div><a class="map-link" href="https://reurl.cc/6bKAQd">ねぎし Negishi</a></div></div>
+<div class="time-row"><span>甜點</span><div><a class="map-link" href="https://reurl.cc/3bKde9" target="_blank">neel 梨子咖啡廳</a></div></div>
+<div class="time-row"><span>購物</span><div><a class="map-link" href="https://reurl.cc/NNYzye">Coverchord Nakameguro</a></div></div>
+<div class="time-row"><span>購物</span><div><a class="map-link" href="https://reurl.cc/jm9b3m">HUME MADE</a></div></div>
+<div class="time-row"><span>正餐</span><div><a class="map-link" href="https://reurl.cc/ORYxG3" target="_blank">阿夫利 Afuri</a></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 1/9 -->
+<div class="trip-card" onclick="toggle(this)">
+<div class="card-content">
+<h2>1/9（五）銀座・六本木</h2>
+<div class="tags"><span class="tag">Food</span></div>
+<div class="expand">
+<h3>Plan</h3>
+<div class="timeline-block">
+<div class="time-row"><span>甜點</span><div><a class="map-link" href="https://reurl.cc/GGnM4W">あけぼの草莓大福</a></div></div>
+<div class="time-row"><span>正餐</span><div><a class="map-link" href="https://reurl.cc/k8nGOr">五代目 花山烏龍</a></div></div>
+<div class="time-row"><span>晚餐</span><div><a class="map-link" href="https://reurl.cc/MMMvgv">18:00 人形町今半 銀座店</a></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 1/10 -->
+<div class="trip-card" onclick="toggle(this)">
+<div class="card-content">
+<h2>1/10（六）築地・東京車站</h2>
+<div class="tags"><span class="tag">Food</span><span class="tag">Shopping</span></div>
+<div class="expand">
+<h3>Plan</h3>
+<div class="timeline-block">
+<div class="time-row"><span>正餐</span><div><a class="map-link" href="https://reurl.cc/6bKAdM" target="_blank">築地市場</a></div></div>
+<div class="time-row"><span>購物</span><div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=東京車站 八重洲 丸之內" target="_blank">東京車站</a></div></div>
+<div class="time-row"><span>晚餐</span><div><a class="map-link" href="https://reurl.cc/2lK5Yv">17:00 六本木 MEAT MAN 居酒屋</a></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 1/11 -->
+<div class="trip-card" onclick="toggle(this)">
+<div class="card-content">
+<h2>1/11（日）自由活動</h2>
+<div class="tags"><span class="tag">Free</span></div>
+<div class="expand">
+<h3>Plan</h3>
+<div class="timeline-block">
+<div class="time-row"><span>全天</span><div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=由緣新宿" target="_blank">自由安排（由緣新宿）</a></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 1/12 -->
+<div class="trip-card" onclick="toggle(this)">
+<div class="card-content">
+<h2>1/12（一）東京 → 台北</h2>
+<div class="tags"><span class="tag">Flight</span></div>
+<div class="expand">
+<h3>Plan</h3>
+<div class="timeline-block">
+<div class="time-row"><span>航班</span><div>JX803｜15:40 – 18:45｜NRT → TPE</div></div>
+<div class="time-row"><span>上午</span><div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=成田國際機場" target="_blank">退房 → 成田</a></div></div>
+<div class="time-row"><span>下午</span><div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=桃園國際機場" target="_blank">成田 → 桃園</a></div></div>
+</div>
+</div>
+</div>
+</div>
+
+</section>
+
+<script>
+function toggle(card){
+  card.classList.toggle('open');
+}
+
+function scrollToTimeline(){
+  const target = document.getElementById('timeline');
+  if(!target) return;
+  target.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+window.addEventListener('scroll',()=>{
+  document.querySelectorAll('.trip-card').forEach(card=>{
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--offset',
+      Math.max(-40,Math.min(40,rect.top * -0.12)) + 'px'
+    );
+  });
+});
+</script>
+
+</body>
+</html>
